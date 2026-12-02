@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+    <title>Descripción 05_Semana 11 Laboratorio DOCKER</title>
+    <meta charset="utf-8">
+    
+</head>
+<body>
+<p>Semana 12 Laboratorio DOCKER</p>
+<p>Para la presente semana deben desarrollar el laboratorio "PDF" de la semana, deben usar exclusivamente el formato en el apartado General - Comunicación. </p>
+<p>Todos los trabajos deben tener formato APA versión 7, cada respuesta debe estar bastante detallada y comentada las imágenes, tablas, etc. </p>
+<p>Debe subir en formato PDF y WORD (No se revisará otros formatos).</p>
+<p>No presentar según lo indicado descalifica el trabajo presentado.</p>
+<p></p>
+<p>Pasos práctica:</p>
+<p>Paso 1. Descargar imagen</p>
+<p>docker pull php:8.3-apache</p>
+<p>Paso 2. Compilar imagen</p>
+<p>nano /opt/wordpress/Dockerfile</p>
+<p>--</p>
+<p>FROM php:8.3-apache</p>
+<p># 1. Instalar dependencias del sistema necesarias para compilar las extensiones<br>RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \<br>    libfreetype6-dev \<br>    libjpeg62-turbo-dev \<br>    libpng-dev \<br>    libzip-dev \<br>    libicu-dev \<br>    libmagickwand-dev \<br>    &amp;&amp; rm -rf /var/lib/apt/lists/*</p>
+<p># 2. Configurar e instalar las extensiones de PHP que WordPress requiere<br>RUN docker-php-ext-configure gd --with-freetype --with-jpeg \<br>    &amp;&amp; docker-php-ext-install -j$(nproc) \<br>        bcmath \<br>        exif \<br>        gd \<br>        intl \<br>        mysqli \<br>        zip</p>
+<p># 3. (Opcional) Instalar Imagick si lo necesitas para manipulación de imágenes avanzada<br>RUN pecl install imagick-3.7.0 &amp;&amp; docker-php-ext-enable imagick</p>
+<p># 4. Habilitar el módulo de reescritura de Apache (necesario para los enlaces permanentes de WordPress)<br>RUN a2enmod rewrite</p>
+<p>--</p>
+<p>docker build -t php-wordpress .</p>
+<p>Paso 3. Crear la red</p>
+<p>docker network create wp-network</p>
+<p>Paso 4 Iniciar contenedores</p>
+<p>docker run -d --name mysql-wp --network wp-network -p 3307:3306 -e MYSQL_ROOT_PASSWORD=upt2026 mysql:latest</p>
+<p><br>docker run -d --name wordpress-php --network wp-network -p 8080:80 -v /opt/wordpress/html:/var/www/html php-wordpress</p>
+<div>Paso 5: Configurar wp-config.php (El paso clave)</div>
+<div>Como estás usando una instalación manual, debes crear el archivo de configuración. Puedes renombrar el wp-config- sample.php a wp-config.php y editarlo.</div>
+<div> </div>
+<div>En tu carpeta local /opt/wordpress/html/, los datos de la base de datos deben quedar así:</div>
+<div> </div>
+<div>DB_NAME: wordpress (Ojo: MySQL no crea esta base de datos automáticamente. Tendrás que entrar a tu contenedor MySQL y crearla con CREATE DATABASE wordpress; o usar una herramienta gráfica conectándote al puerto 3307).</div>
+<div> </div>
+<div>DB_USER: root (Como usaste la contraseña de root en el comando, usa root por ahora para probar).</div>
+<div> </div>
+<div>DB_PASSWORD: upt2026</div>
+<div> </div>
+<div>DB_HOST: mysql-wp &lt;-- ¡ESTO ES LO MÁS IMPORTANTE! No pongas localhost ni 127.0.0.1. Debes poner el nombre del contenedor (mysql-wp) porque dentro de la red de Docker, los contenedores se comunican por su nombre.</div>
+<p>Paso 6. Crear la bd wordpress con heidi</p>
+<p>Paso 7. Probar desde el navegador http://direccion_ip</p>
+<p></p>
+</body>
+</html>

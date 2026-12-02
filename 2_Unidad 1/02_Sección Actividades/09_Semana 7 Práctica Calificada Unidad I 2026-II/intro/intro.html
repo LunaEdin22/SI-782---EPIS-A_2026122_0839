@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+    <title>Descripción 09_Semana 7 Práctica Calificada Unidad I 2026-II</title>
+    <meta charset="utf-8">
+    
+</head>
+<body>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"><strong>Examen Práctico - Sistemas Operativos II</strong></p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;">Fecha: 1 de octubre 2026</p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"><strong>Instrucciones Generales:</strong></p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l1 level1 lfo1; tab-stops: list 36.0pt;">Todas las respuestas deben ser respaldadas con capturas de pantalla completas donde se evidencie la fecha, hora del sistema y la dirección IP del equipo. NO ES NECESARIO LA EXPLICACIÓN, solo capturas.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l1 level1 lfo1; tab-stops: list 36.0pt;">Las direcciones IP de origen y destino para cada estudiante se encuentran definidas en la pizarra. Respete estrictamente la asignación indicada.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l1 level1 lfo1; tab-stops: list 36.0pt;">El nombre del servidor será Servidor1 = APELLIDOS01, Servidor02 = APELLIDOS02.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l1 level1 lfo1; tab-stops: list 36.0pt;">Deberá usar la dirección IP 4 para el Servidor 1 y 3 para el Servidor 2.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l1 level1 lfo1; tab-stops: list 36.0pt;">Debe subir el PDF y WORD con las evidencias. No se aceptarán otros formatos.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l1 level1 lfo1; tab-stops: list 36.0pt;">Tiempo: 30 minutos.</li>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"><strong>Pregunta 1: Generación Masiva y Sincronización Segura sin Contraseña</strong></p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;">Debe demostrar la automatización de creación de archivos y la configuración de confianza entre servidores para transferencias seguras.</p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level1 lfo2; tab-stops: list 36.0pt;"><strong>Tareas:</strong></li>
+<ol style="margin-top: 0cm;" start="1" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level2 lfo2; tab-stops: list 72.0pt;">En el Servidor 1, cree un script en Bash que genere exactamente 100,000 archivos de texto vacíos en el directorio /opt/APELLIDO01. Los nombres deben seguir estrictamente el formato APELLIDO2026-00001.log hasta APELLIDO2026-50000.log.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level2 lfo2; tab-stops: list 72.0pt;">Genere un par de claves SSH (Ed25519) en el Servidor 1 y exporte la clave pública al Servidor 2 para permitir el acceso sin contraseña.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level2 lfo2; tab-stops: list 72.0pt;">Sincronice el directorio completo hacia el Servidor 2 en la ruta /rbackup/APELLIDOS02, garantizando que no se solicite clave durante el proceso.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level2 lfo2; tab-stops: list 72.0pt;">Cree la tarea programada que automatice cada 2 minutos.</li>
+</ol>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"><strong>Evidencia a capturar:</strong></p>
+<ul style="margin-top: 0cm;" type="disc">
+<ul style="margin-top: 0cm;" type="circle">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level2 lfo3; tab-stops: list 72.0pt;">Captura en el Servidor 1 mostrando la ejecución del script y el resumen de transferencia de rsync indicando la velocidad y los bytes enviados.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l2 level2 lfo3; tab-stops: list 72.0pt;">Captura en el Servidor 2 ejecutando ls -l /rbackup/APELLIDOS02 | wc -l para certificar la recepción exacta de los 100,000 archivos, junto con un cat /root/.ssh/authorized_keys que muestre la huella de la clave importada.</li>
+</ul>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"><strong>Pregunta 2: Automatización de Monitoreo del Sistema mediante Cron</strong></p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;">Debe configurar una tarea desatendida que audite el consumo de recursos de la máquina y registre la actividad.</p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level1 lfo4; tab-stops: list 36.0pt;"><strong>Tareas:</strong></li>
+<ol style="margin-top: 0cm;" start="1" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level2 lfo4; tab-stops: list 72.0pt;">En el Servidor 2, programe un script en Bash (monitoreo_APELLIDO02.sh) que recolecte la fecha/hora actual (date), el uso de la memoria en MB (free -m), el espacio libre de la partición raíz (df -h | grep sda1), y el nombre del último usuario registrado en /etc/passwd.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level2 lfo4; tab-stops: list 72.0pt;">La salida de estos comandos debe anexarse al archivo /var/log/reporte_APELLIDO02.txt.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level2 lfo4; tab-stops: list 72.0pt;">Configure crontab para que este script se ejecute automáticamente cada 2 minutos.</li>
+</ol>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level1 lfo4; tab-stops: list 36.0pt;"><strong>Evidencia a capturar:</strong></li>
+<ul style="margin-top: 0cm;" type="circle">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level2 lfo5; tab-stops: list 72.0pt;">Captura de la tarea programada</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level2 lfo5; tab-stops: list 72.0pt;">Captura del script en bash</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l4 level2 lfo5; tab-stops: list 72.0pt;">Captura ejecutando cat /var/log/reporte_APELLIDO02.txt donde se observen al menos dos bloques de registros generados automáticamente con 3 minutos de diferencia.</li>
+</ul>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"> <strong>Pregunta 3: Gestión Estricta de Permisos y Propiedad </strong></p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;">Debe diseñar una estructura de directorios simulando un entorno de trabajo con permisos restrictivos.</p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level1 lfo6; tab-stops: list 36.0pt;"><strong>Tareas:</strong></li>
+<ol style="margin-top: 0cm;" start="1" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level2 lfo6; tab-stops: list 72.0pt;">En el Servidor 1, cree el directorio /opt/Gerencia_APELLIDOS01.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level2 lfo6; tab-stops: list 72.0pt;">Cree los usuarios gerente y asistente. Asigne la propiedad del directorio a gerente y defina como grupo principal a gerencia (añada a ambos usuarios a este grupo).</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level2 lfo6; tab-stops: list 72.0pt;">Aplique permisos octales para que el propietario tenga control total, el grupo tenga lectura y ejecución, y los demás no tengan ningún acceso. Aplique a los archivos internos permisos.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level2 lfo6; tab-stops: list 72.0pt;">Desde el Servidor 2, intente acceder a los archivos vía SFTP o SSH autenticándose como asistente, y luego intente modificarlos o eliminarlos.</li>
+</ol>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level1 lfo6; tab-stops: list 36.0pt;"><strong>Evidencia a capturar:</strong></li>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<ul style="margin-top: 0cm;" type="circle">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level2 lfo7; tab-stops: list 72.0pt;">Captura en el Servidor 1 ejecutando ls -ld /opt/Gerencia_APELLIDOS01 y ls -l de su contenido para validar la notación de permisos y propietarios.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l0 level2 lfo7; tab-stops: list 72.0pt;">Captura desde el Servidor 2 mostrando la terminal con el error de "Permiso denegado" (Permission denied) al intentar borrar un archivo como usuario asistente.</li>
+</ul>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"> <strong>Pregunta 4: Despliegue de Múltiples Servidores Web (Apache y NGINX)</strong></p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;">Debe demostrar el despliegue de servicios web en plataformas distintas y la personalización del código fuente.</p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level1 lfo8; tab-stops: list 36.0pt;"><strong>Tareas:</strong></li>
+<ol style="margin-top: 0cm;" start="1" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level2 lfo8; tab-stops: list 72.0pt;">En el Servidor 1, instale <strong>Apache2</strong>, descargue un template HTML, extráigalo y publíquelo en /var/www/html/examen1. https://templatemo.com/tm-zip-files-2020/templatemo_622_clearwave.zip</li>
+</ol>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<ol style="margin-top: 0cm;" start="2" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level2 lfo8; tab-stops: list 72.0pt;">En el Servidor 2, instale <strong>NGINX</strong>, descargue un template HTML distinto, extráigalo y publíquelo en /var/www/html/examen2. https://templatemo.com/tm-zip-files-2020/templatemo_629_nexus_system.zip</li>
+</ol>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<ol style="margin-top: 0cm;" start="3" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level2 lfo8; tab-stops: list 72.0pt;">Modifique el archivo index.html de ambos servidores para que contengan la etiqueta: "Evaluación Práctica - [Sus Apellidos] - [Nombre del Servidor]".</li>
+</ol>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level1 lfo8; tab-stops: list 36.0pt;"><strong>Evidencia a capturar:</strong></li>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<ul style="margin-top: 0cm;" type="circle">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level2 lfo9; tab-stops: list 72.0pt;">Dos capturas de pantalla desde el navegador del equipo anfitrión (Windows): una accediendo a la IP del Servidor 1 (/examen1) y otra a la IP del Servidor 2 (/examen2), mostrando el diseño del template renderizado y la modificación del texto con sus apellidos.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l3 level2 lfo9; tab-stops: list 72.0pt;">Desde shell evidenciando que el servicio de apache está ejecutandose y tambien nginx. 2 capturas.</li>
+</ul>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"><strong>Pregunta 5: Particionado de Discos y Respaldo en la Nube con Rclone</strong></p>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;">Debe integrar almacenamiento físico con almacenamiento en la nube para garantizar la redundancia de datos.</p>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level1 lfo10; tab-stops: list 36.0pt;"><strong>Tareas:</strong></li>
+<ol style="margin-top: 0cm;" start="1" type="1">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level2 lfo10; tab-stops: list 72.0pt;">Desde el hipervisor, agregue un disco duro virtual de 10 GB al Servidor 1.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level2 lfo10; tab-stops: list 72.0pt;">En el Servidor 1, inicialice el disco, cree una partición primaria, formatéela en ext4 y móntela de forma persistente editando el archivo /etc/fstab en el directorio /mnt/Almacen_APELLIDOS01.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level2 lfo10; tab-stops: list 72.0pt;">Comprima el directorio web (/var/www/html) en un archivo backup_web.tar.gz dentro de la nueva partición.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level2 lfo10; tab-stops: list 72.0pt;">Configure rclone con su cuenta de Google Drive institucional y suba el archivo comprimido a una carpeta llamada Examen_Nube_APELLIDO.</li>
+</ol>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level1 lfo10; tab-stops: list 36.0pt;"><strong>Evidencia a capturar:</strong></li>
+</ul>
+<ul style="margin-top: 0cm;" type="disc">
+<ul style="margin-top: 0cm;" type="circle">
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level2 lfo11; tab-stops: list 72.0pt;">Captura en el Servidor 1 ejecutando lsblk y df -h para verificar el tamaño y punto de montaje del nuevo disco de 10 GB.</li>
+<li class="MsoNormal" style="margin-bottom: 0cm; line-height: normal; mso-list: l5 level2 lfo11; tab-stops: list 72.0pt;">Captura de la ejecución exitosa de rclone copy y una captura de su navegador en Windows mostrando su unidad de Google Drive con el archivo backup_web.tar.gz subido.</li>
+</ul>
+</ul>
+<p class="MsoNormal" style="margin-bottom: 0cm; line-height: normal;"> </p>
+</body>
+</html>
